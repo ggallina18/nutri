@@ -1,5 +1,5 @@
-const cacheName='nutri-core-v6-'+self.registration.scope;
-const files=['./','./index.html','./icon.png','./app.webmanifest'].map(path=>new URL(path,self.registration.scope).href);
+const cacheName='nutri-core-v7-'+self.registration.scope;
+const files=['./','./index.html','./icon.png','./app.webmanifest','./reader-3.1.9.js','./reader-3.1.9.wasm'].map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));
@@ -12,6 +12,9 @@ self.addEventListener('fetch',event=>{
  const key=files.find(f=>new URL(f).pathname===url.pathname);
  if(!key)return;
  event.respondWith((async()=>{
+   if(key.endsWith('.wasm')||key.endsWith('.js')){
+     const hit=await caches.match(key,{cacheName});if(hit)return hit
+   }
    try {
      const response=await fetch(req,{cache:'no-store'});
      if(response.ok&&!response.redirected){
