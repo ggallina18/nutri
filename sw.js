@@ -1,4 +1,4 @@
-const cacheName='nutri-core-v5-'+self.registration.scope;
+const cacheName='nutri-core-v6-'+self.registration.scope;
 const files=['./','./index.html','./icon.png','./app.webmanifest'].map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
